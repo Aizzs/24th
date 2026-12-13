@@ -1,0 +1,247 @@
+:root{
+  --sky1:#ffe1ea; --sky2:#cfdcff; --ink:#4a2a5e; --soil:#6b4636; --hint:#6a4a80; --veil:rgba(255,225,236,.8);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--sky1:#3a2d6e; --sky2:#171c47; --ink:#ffe3ee; --soil:#5a3b2e; --hint:#c9b8ee; --veil:rgba(23,28,71,.78);}
+}
+:root[data-theme="dark"]{--sky1:#3a2d6e; --sky2:#171c47; --ink:#ffe3ee; --soil:#5a3b2e; --hint:#c9b8ee; --veil:rgba(23,28,71,.78);}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100vh; min-height:100dvh; display:grid; place-items:center; overflow:hidden;
+  background:linear-gradient(to bottom,var(--sky2),var(--sky1)); color:var(--ink);
+  font-family:"Caveat",cursive,"Segoe Script","Bradley Hand",sans-serif;
+}
+.stage{position:relative;z-index:2;display:grid;width:100%;max-width:420px;place-items:center;padding:16px}
+.stage>*{grid-area:1/1}
+
+/* envelope */
+.env-wrap{display:grid;justify-items:center;gap:22px;transition:opacity .9s,transform .9s}
+.gone .env-wrap{opacity:0;transform:translateY(40px);pointer-events:none}
+.env{position:relative;width:min(84vw,330px);aspect-ratio:4/3;perspective:900px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;
+  animation:bob 3s ease-in-out infinite}
+.open .env{animation:none}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.env:focus-visible{outline:3px solid var(--ink);outline-offset:8px;border-radius:8px}
+.back{position:absolute;inset:0;background:#cf8fa3;border-radius:6px;z-index:0}
+.letter{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:#fffaf4;border-radius:4px;z-index:2;
+  display:grid;place-items:center;font-size:2.2rem;color:#4a2a5e;transition:transform .8s .55s ease}
+.open .letter{transform:translateY(-58%)}
+.front{position:absolute;inset:0;background:#efb3c4;border-radius:6px;z-index:3;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;left:0;right:0;top:0;height:56%;background:#e497ac;z-index:4;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform .6s ease,z-index 0s .3s}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#b8325a;color:#ffe3ee;
+  display:grid;place-items:center;font-size:1.5rem;z-index:5;transition:opacity .3s}
+.open .seal{opacity:0}
+.hint{font-size:1.6rem;color:var(--hint);transition:opacity .4s}
+.open .hint{opacity:0}
+
+/* scene */
+.scene{display:grid;justify-items:center;visibility:hidden;width:100%}
+.grow .scene{visibility:visible}
+.msg{
+  position:relative;
+  display:grid;place-items:center;width:100%;text-align:center;margin-bottom:4px;
+  font-size:clamp(2.2rem,min(11vw,7dvh),3.6rem);min-height:4.8em
+}
+.msg>*{grid-area:1/1}
+.tap{margin:0;font-size:1.8rem;color:var(--hint);opacity:0}
+.grow .tap{animation:fade 1s 3.2s forwards}
+.spray .tap{animation:none;opacity:0}
+
+/* surprise birthday reveal */
+.graffiti{
+  position:relative;
+  z-index:2;
+  margin:0;
+  font-family:"Fredoka","Nunito","Comic Sans MS",cursive,sans-serif;
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:.02em;
+  pointer-events:none;
+  filter:drop-shadow(0 6px 14px rgba(42,18,74,.28));
+}
+.g{
+  display:block;
+  paint-order:stroke fill;
+  -webkit-text-stroke:6px #fffaf4;
+  text-shadow:0 4px 0 rgba(74,42,94,.22);
+  opacity:0;
+  transform:translateY(22px) scale(.65) rotate(var(--tilt,0deg));
+  transform-origin:center bottom;
+}
+.g1{color:#ff4f9a;--tilt:-2.5deg}
+.g2{color:#18b8f0;--tilt:2deg}
+.g3{color:#ffb703;font-size:1.45em;letter-spacing:.04em;--tilt:-1.5deg}
+
+.spray .g{animation:surprisePop .72s cubic-bezier(.34,1.56,.64,1) forwards}
+.spray .g2{animation-delay:.35s}
+.spray .g3{animation-delay:.7s}
+@keyframes surprisePop{
+  0%{opacity:0;transform:translateY(24px) scale(.62) rotate(var(--tilt,0deg))}
+  70%{opacity:1;transform:translateY(-4px) scale(1.06) rotate(var(--tilt,0deg))}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(var(--tilt,0deg))}
+}
+
+/* colorful fireworks, confetti papers & party popper bursts */
+.msg::before,
+.msg::after{
+  content:"";
+  position:absolute;
+  inset:-18px -28px;
+  z-index:1;
+  pointer-events:none;
+  opacity:0;
+}
+
+.msg::before{
+  background:
+    radial-gradient(circle, #ff4f9a 0 4px, transparent 5px) 18% 24%,
+    radial-gradient(circle, #18b8f0 0 4px, transparent 5px) 82% 22%,
+    radial-gradient(circle, #ffb703 0 5px, transparent 6px) 50% 10%,
+    radial-gradient(circle, #7b61ff 0 4px, transparent 5px) 14% 68%,
+    radial-gradient(circle, #2ec4b6 0 4px, transparent 5px) 86% 66%,
+    radial-gradient(circle, #ff7b54 0 4px, transparent 5px) 32% 84%,
+    radial-gradient(circle, #ffd166 0 4px, transparent 5px) 68% 82%,
+    conic-gradient(from 0deg at 16% 78%, #ff4f9a 0 12deg, transparent 12deg 60deg, #18b8f0 60deg 72deg, transparent 72deg 120deg, #ffb703 120deg 132deg, transparent 132deg 360deg),
+    conic-gradient(from 25deg at 84% 78%, #ffb703 0 12deg, transparent 12deg 60deg, #ff4f9a 60deg 72deg, transparent 72deg 120deg, #2ec4b6 120deg 132deg, transparent 132deg 360deg);
+  background-repeat:no-repeat;
+  background-size:18px 18px, 18px 18px, 22px 22px, 18px 18px, 18px 18px, 18px 18px, 18px 18px, 90px 90px, 90px 90px;
+}
+
+.msg::after{
+  background:
+    linear-gradient(125deg, #ff4f9a 0 100%) 22% 18% / 11px 5px no-repeat,
+    linear-gradient(35deg, #18b8f0 0 100%) 76% 18% / 11px 5px no-repeat,
+    linear-gradient(75deg, #ffb703 0 100%) 10% 45% / 12px 5px no-repeat,
+    linear-gradient(155deg, #7b61ff 0 100%) 90% 44% / 12px 5px no-repeat,
+    linear-gradient(15deg, #2ec4b6 0 100%) 26% 74% / 11px 5px no-repeat,
+    linear-gradient(110deg, #ff7b54 0 100%) 74% 74% / 11px 5px no-repeat,
+    linear-gradient(50deg, #ffd166 0 100%) 45% 88% / 10px 5px no-repeat,
+    linear-gradient(140deg, #ff4f9a 0 100%) 58% 88% / 10px 5px no-repeat;
+}
+
+.spray .msg::before{
+  animation:fireworkBurst 1.4s .15s cubic-bezier(.16,1,.3,1) forwards;
+}
+.spray .msg::after{
+  animation:paperFlutter 2.2s .25s ease-out forwards;
+}
+
+@keyframes fireworkBurst{
+  0%{opacity:0;transform:scale(.35);filter:brightness(1.5)}
+  35%{opacity:1;transform:scale(1.08);filter:brightness(1.25)}
+  75%{opacity:.9;transform:scale(1.16);filter:brightness(1)}
+  100%{opacity:0;transform:scale(1.24)}
+}
+
+@keyframes paperFlutter{
+  0%{opacity:0;transform:translateY(-14px) scale(.8) rotate(-8deg)}
+  20%{opacity:1;transform:translateY(0) scale(1) rotate(4deg)}
+  65%{opacity:1;transform:translateY(14px) scale(1.04) rotate(-5deg)}
+  100%{opacity:0;transform:translateY(28px) scale(.95) rotate(8deg)}
+}
+
+svg{width:min(78vw,300px,36dvh);height:auto;display:block;overflow:visible}
+
+.stem{fill:none;stroke:#4fae6c;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.leaf{fill:#6cc785;transform:scale(0)}
+.l1{transform-origin:148px 294px}.l2{transform-origin:153px 248px}
+.pot{
+  transform:scale(0);
+  transform-origin:150px 382px;
+  cursor:pointer;
+  outline:none;
+}
+.pot:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.cakepop{transform:scale(0);transform-origin:150px 196px}
+.cake{transform-origin:150px 196px;cursor:pointer;outline:none}
+.cake:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
+.flame.f2{animation-delay:-.12s}.flame.f3{animation-delay:-.24s}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.88,1.2) rotate(4deg)}}
+
+/* slow pot swing once popped in */
+.grow .pot:not(.star-pop){
+  transform:scale(1);
+  animation:potSlowSwing 3.6s ease-in-out infinite alternate;
+}
+@keyframes potSlowSwing{
+  0%{transform:scale(1) rotate(-3.5deg)}
+  50%{transform:scale(1) rotate(0deg)}
+  100%{transform:scale(1) rotate(3.5deg)}
+}
+
+/* star-shaped pop + grow bigger when the pot is clicked */
+.pot.star-pop{
+  animation:potStarPop .85s cubic-bezier(.22,1.45,.36,1) forwards;
+  filter:drop-shadow(0 0 18px rgba(255,214,70,.9)) drop-shadow(0 0 34px rgba(255,79,154,.65));
+}
+
+@keyframes potStarPop{
+  0%{
+    transform:scale(1) rotate(0deg);
+    clip-path:none;
+  }
+  38%{
+    transform:scale(1.42) rotate(-6deg);
+    clip-path:polygon(50% 0%,63% 32%,98% 35%,71% 57%,80% 91%,50% 72%,20% 91%,29% 57%,2% 35%,37% 32%);
+  }
+  68%{
+    transform:scale(1.26) rotate(5deg);
+    clip-path:polygon(50% 3%,61% 35%,95% 38%,69% 58%,77% 90%,50% 71%,23% 90%,31% 58%,5% 38%,39% 35%);
+  }
+  100%{
+    transform:scale(1.12) rotate(0deg);
+    clip-path:none;
+  }
+}
+
+.grow .stem{animation:draw 1.8s .6s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.grow .leaf{animation:pop .9s cubic-bezier(.3,1.5,.5,1) forwards}
+.grow .l1{animation-delay:1.4s}.grow .l2{animation-delay:1.9s}
+.grow .cakepop{animation:pop .8s cubic-bezier(.3,1.5,.5,1) 2.4s forwards}
+@keyframes pop{to{transform:scale(1)}}
+.grow .cake{animation:swing 2.4s 2.4s ease-in-out infinite alternate backwards}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.grow .plant{transform-origin:150px 335px;animation:sway 4s 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+
+.replay{z-index:3;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  font:inherit;font-size:1.5rem;color:var(--hint);background:none;border:0;cursor:pointer;opacity:0;pointer-events:none;padding:6px 14px}
+.grow .replay{animation:fade 1s 6.5s forwards;pointer-events:auto}
+@keyframes fade{to{opacity:1}}
+.replay:focus-visible{outline:2px solid var(--ink);border-radius:6px}
+
+@media (prefers-reduced-motion: reduce){
+  .env,.pot{animation:none}
+  .grow *,.spray .msg::before,.spray .msg::after{animation-duration:.01s!important;animation-delay:0s!important}
+}
+
+/* photo collage */
+.collage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.collage::after{content:"";position:absolute;inset:0;z-index:5;opacity:0;transition:opacity 2s .6s;
+  background:radial-gradient(ellipse 55% 60% at 50% 50%,var(--veil) 35%,transparent 100%)}
+.spray .collage::after{opacity:1}
+.polaroid{--r:0deg;--d:0s;position:absolute;margin:0;width:clamp(120px,27vw,240px);padding:7px 7px 26px;
+  background:#fffaf4;border-radius:3px;box-shadow:0 8px 22px rgba(40,20,60,.28);opacity:0;transform:rotate(var(--r))}
+.polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:54px;height:18px;margin-left:-27px;
+  background:rgba(255,214,102,.7);transform:rotate(-4deg)}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.spray .polaroid{animation:land .9s cubic-bezier(.3,1.3,.5,1) var(--d) forwards}
+@keyframes land{
+  from{opacity:0;transform:translateY(-26px) rotate(calc(var(--r) - 9deg)) scale(1.12)}
+  to{opacity:1;transform:rotate(var(--r))}
+}
+.p1{top:4%;left:3%;--r:-7deg;--d:1.0s}.p1 img{object-position:30% 50%}
+.p2{top:5%;right:3%;--r:6deg;--d:1.4s}.p2 img{object-position:50% 25%}
+.p3{top:36%;left:-3%;--r:5deg;--d:1.8s}.p3 img{object-position:50% 70%}
+.p4{top:40%;right:-3%;--r:-5deg;--d:2.2s}.p4 img{object-position:50% 30%}
+.p5{bottom:5%;left:4%;--r:-4deg;--d:2.6s}.p5 img{object-position:70% 40%}
+.p6{bottom:4%;right:4%;--r:7deg;--d:3.0s}.p6 img{object-position:50% 60%}
+@media (max-width:520px){.polaroid{width:30vw;padding:5px 5px 18px}}

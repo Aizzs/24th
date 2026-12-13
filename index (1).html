@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy 24th Birthday, Dobs</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="collage" aria-hidden="true">
+  <figure class="polaroid p1"><img src="C:\Users\andrei\Downloads\24\1.jpg" alt=""></figure>
+  <figure class="polaroid p2"><img src="C:\Users\andrei\Downloads\24\2.jpg" alt=""></figure>
+  <figure class="polaroid p3"><img src="C:\Users\andrei\Downloads\24\3.jpg" alt=""></figure>
+  <figure class="polaroid p4"><img src="C:\Users\andrei\Downloads\24\4.jpg" alt=""></figure>
+  <figure class="polaroid p5"><img src="C:\Users\andrei\Downloads\24\5.jpg" alt=""></figure>
+  <figure class="polaroid p6"><img src="C:\Users\andrei\Downloads\24\6.jpg" alt=""></figure>
+</div>
+
+<main class="stage">
+  <div class="env-wrap">
+    <button class="env" id="env" aria-label="Open the envelope">
+      <span class="back"></span>
+      <span class="letter">Happy Birth Day eto lang muna
+      </span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal" aria-hidden="true">&#9829;</span>
+    </button>
+    <div class="hint">GE PINDOT</div>
+  </div>
+
+  <section class="scene" aria-live="polite">
+    <div class="msg">
+      <p class="tap">Tap the cake</p>
+      <h1 class="graffiti" aria-label="Happy 24th Birthday Dobs">
+        <span class="g g1" aria-hidden="true">Happy 24th</span>
+        <span class="g g2" aria-hidden="true">Birthday!!!</span>
+        <span class="g g3" aria-hidden="true">Dobs</span>
+      </h1>
+    </div>
+    <svg viewBox="0 0 300 390" role="img" aria-label="A flower pot with a stem holding a swinging birthday cake">
+      <ellipse cx="150" cy="385" rx="62" ry="5" fill="var(--soil)" opacity=".35"/>
+      <g class="plant">
+        <path class="stem" pathLength="1" d="M150 335 C140 290 162 240 150 196"/>
+        <path class="leaf l1" d="M148 294 C108 297 84 273 76 251 C112 249 140 265 148 294Z"/>
+        <path class="leaf l2" d="M153 248 C195 250 219 226 227 204 C189 202 159 218 153 248Z"/>
+        <g class="cakepop">
+          <g class="cake" id="cake" tabindex="0" role="button" aria-label="Birthday cake. Tap to reveal the message.">
+            <rect x="76" y="70" width="148" height="134" fill="transparent"/>
+            <ellipse cx="150" cy="197" rx="72" ry="6" fill="#fffaf4"/>
+            <rect x="90" y="152" width="120" height="44" rx="7" fill="#ff8fb1"/>
+            <path d="M90 159Q90 152 97 152H203Q210 152 210 159V166q-7.5 12-15 0q-7.5 12-15 0q-7.5 12-15 0q-7.5 12-15 0q-7.5 12-15 0q-7.5 12-15 0q-7.5 12-15 0q-7.5 12-15 0Z" fill="#fff5f8"/>
+            <circle cx="104" cy="184" r="3" fill="#19d3ff"/><circle cx="126" cy="188" r="3" fill="#ffe14d"/>
+            <circle cx="150" cy="183" r="3" fill="#7dff6b"/><circle cx="174" cy="188" r="3" fill="#ffe14d"/>
+            <circle cx="196" cy="184" r="3" fill="#19d3ff"/>
+            <rect x="108" y="118" width="84" height="36" rx="6" fill="#9ad7ff"/>
+            <path d="M108 124Q108 118 114 118H186Q192 118 192 124V130q-7 10-14 0q-7 10-14 0q-7 10-14 0q-7 10-14 0q-7 10-14 0q-7 10-14 0Z" fill="#fff5f8"/>
+            <rect x="126" y="98" width="5" height="20" fill="#ff5d8f"/>
+            <rect x="148" y="98" width="5" height="20" fill="#ffd166"/>
+            <rect x="170" y="98" width="5" height="20" fill="#5fd4a0"/>
+            <path class="flame" d="M128.5 83q-6 7 0 13q6-6 0-13z" fill="#ffc233"/>
+            <path class="flame f2" d="M150.5 83q-6 7 0 13q6-6 0-13z" fill="#ffc233"/>
+            <path class="flame f3" d="M172.5 83q-6 7 0 13q6-6 0-13z" fill="#ffc233"/>
+          </g>
+        </g>
+      </g>
+      <g class="pot">
+        <ellipse cx="150" cy="331" rx="48" ry="5" fill="var(--soil)"/>
+        <path d="M104 347H196L187 378Q186 382 181 382H119Q114 382 113 378Z" fill="#2fb5a6"/>
+        <circle cx="126" cy="360" r="3" fill="#bff0ea"/><circle cx="150" cy="369" r="3" fill="#bff0ea"/>
+        <circle cx="174" cy="360" r="3" fill="#bff0ea"/>
+        <rect x="96" y="331" width="108" height="16" rx="5" fill="#43c7b8"/>
+      </g>
+    </svg>
+  </section>
+</main>
+<button class="replay" id="replay">Watch again</button>
+
+<script src="script.js"></script>
+</body>
+</html>
